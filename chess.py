@@ -1,5 +1,6 @@
 """Logique minimale du jeu d'echec pour l'exemple mini-chess.
 Fichier simple, non exhaustif, conçu pour l'usage pédagogique / demo.
+Modifié: toutes les pièces initiales sont remplacées par des dames (Q/q) en gardant les couleurs.
 """
 from copy import deepcopy
 
@@ -24,31 +25,15 @@ class Board:
         self.setup()
 
     def setup(self):
-        # Pawns
+        # Replace all initial pieces by queens of the same color
+        # Pawns (replace with queens on their starting ranks)
         for i in range(8):
-            self.board[6][i] = Piece('P','w')
-            self.board[1][i] = Piece('P','b')
-        # Rooks
-        self.board[7][0] = Piece('R','w')
-        self.board[7][7] = Piece('R','w')
-        self.board[0][0] = Piece('R','b')
-        self.board[0][7] = Piece('R','b')
-        # Knights
-        self.board[7][1] = Piece('N','w')
-        self.board[7][6] = Piece('N','w')
-        self.board[0][1] = Piece('N','b')
-        self.board[0][6] = Piece('N','b')
-        # Bishops
-        self.board[7][2] = Piece('B','w')
-        self.board[7][5] = Piece('B','w')
-        self.board[0][2] = Piece('B','b')
-        self.board[0][5] = Piece('B','b')
-        # Queens
-        self.board[7][3] = Piece('Q','w')
-        self.board[0][3] = Piece('Q','b')
-        # Kings
-        self.board[7][4] = Piece('K','w')
-        self.board[0][4] = Piece('K','b')
+            self.board[6][i] = Piece('Q','w')
+            self.board[1][i] = Piece('Q','b')
+        # Back rank replaced by queens
+        for i in range(8):
+            self.board[7][i] = Piece('Q','w')
+            self.board[0][i] = Piece('Q','b')
 
     def in_bounds(self, r, f):
         return 0 <= r < 8 and 0 <= f < 8
@@ -197,9 +182,3 @@ class Board:
 
     def copy(self):
         return deepcopy(self)
-
-
-if __name__ == '__main__':
-    b = Board()
-    print(b.render())
-
